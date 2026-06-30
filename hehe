@@ -1,0 +1,59 @@
+local player = game:GetService("Players").LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local head = char.Head
+local torso = char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso")
+local root = char.HumanoidRootPart
+local humanoid = char.Humanoid
+local playerhealth = humanoid.Health
+local mouse = player:GetMouse()
+----------------------------------------------------------------------------------------------------
+-- General Stuff --
+local tween = game:GetService("TweenService")
+local lighting = game:GetService("Lighting")
+local input = game:GetService("UserInputService")
+local frozenobjectstable = {}
+seconds = 10 -- (Not used now but you can keep it)
+stoppedtime = false
+-- Time Stop Effect
+local timestopeffect = Instance.new("ColorCorrectionEffect")
+timestopeffect.Parent = lighting
+timestopeffect.Saturation = 0
+timestopeffect.Contrast = 0
+timestopeffect.Enabled = true
+-- Sphere Effect
+local function createSphere()
+local sphere = Instance.new("Part")
+sphere.Parent = torso
+sphere.Material = Enum.Material.ForceField
+sphere.Size = Vector3.new(0, 0, 0)
+sphere.Shape = Enum.PartType.Ball
+sphere.CanCollide = false
+sphere.Massless = true
+sphere.Color = Color3.new(1, 1, 1)
+sphere.CastShadow = false
+local weld = Instance.new("Weld")
+weld.Part0 = sphere
+weld.Part1 = torso
+weld.C0 = torso.CFrame
+weld.C1 = torso.CFrame
+weld.Parent = sphere
+return sphere
+end
+local timestopsphere1 = createSphere()
+local timestopsphere2 = createSphere()
+local timestopsphere3 = createSphere()
+-- Sounds
+local function createSound(parent, id, vol)
+local s = Instance.new("Sound", parent)
+s.SoundId = "rbxassetid://"..id
+s.Volume = vol
+return s
+end
+local timestopvoiceline = createSound(head, "7514417921", 5)
+local injuredtimestopvoiceline = createSound(head, "6043864223", 5)
+local tssfx = createSound(head, "5679636294", 5)
+local timeresumevoiceline = createSound(head, "4329802996", 5)
+local injuredtimeresumevoiceline = createSound(head, "6043853981", 5)
+local countervoiceline = createSound(head, "6675048510", 5)
+local countersfx = createSound(head, "4572672240", 4.5)
+local tsteleportsfx = createSound(torso, "3077287610", 4.5)
